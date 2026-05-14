@@ -13,15 +13,18 @@ public class main {
         matrizDatos[2][1] = "Rust";
         matrizDatos[2][2] = "Java";
 
-        BuscarPalabraHilos hilo1 = new BuscarPalabraHilos(0, 1, matrizDatos, palabraBuscar);
-        BuscarPalabraHilos hilo2 = new BuscarPalabraHilos(1, 2, matrizDatos, palabraBuscar);
-        BuscarPalabraHilos hilo3 = new BuscarPalabraHilos(2, 3, matrizDatos, palabraBuscar);
+        // Mi error fue como tal pasar los parametros, Gemini lo arreglo
+        // Asignamos exactamente 1 fila a cada hilo.
+        // Como el for es 'i <= fin', inicio y fin deben ser el mismo número.
+        BuscarPalabraHilos hilo1 = new BuscarPalabraHilos(0, 0, matrizDatos, palabraBuscar);
+        BuscarPalabraHilos hilo2 = new BuscarPalabraHilos(1, 1, matrizDatos, palabraBuscar);
+        BuscarPalabraHilos hilo3 = new BuscarPalabraHilos(2, 2, matrizDatos, palabraBuscar);
 
         hilo1.start();
         hilo2.start();
         hilo3.start();
 
-        try{
+        try {
             hilo1.join();
             hilo2.join();
             hilo3.join();
@@ -30,11 +33,13 @@ public class main {
         }
 
         System.out.println("Palabra buscada: " + palabraBuscar);
-        System.out.println("Hilo1 encontro:" + hilo1.getContador());
-        System.out.println("Hilo1 encontro:" + hilo2.getContador());
-        System.out.println("Hilo1 encontro:" + hilo3.getContador());
+
+        // Corregido el texto de salida
+        System.out.println("Hilo 1 (Fila 0) encontró: " + hilo1.getContador());
+        System.out.println("Hilo 2 (Fila 1) encontró: " + hilo2.getContador());
+        System.out.println("Hilo 3 (Fila 2) encontró: " + hilo3.getContador());
 
         System.out.println("---------------------------------------");
-        System.out.println("En total la palabra " + palabraBuscar + " aparece " + hilo1.getTotal() + " veces.");
+        System.out.println("En total la palabra '" + palabraBuscar + "' aparece " + hilo1.getTotal() + " veces.");
     }
 }
