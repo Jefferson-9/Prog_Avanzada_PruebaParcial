@@ -39,7 +39,7 @@ Hola Gemini, tengo un error en mi código puedes ayudarme a revisarlo, estoy mal
     }
 }
 
-PROMT 1
+PROMT 2
 Me sigue apareciendo el error auque si funciona, te paso el main para que me ayudes a detectar el error public class main {
     public static void main(String[] args) {
 
